@@ -38,17 +38,17 @@ const ImagePost = ({ post }: ImagePostProps) => {
         isSm
           ? `${
               post.imgWidth > post.imgHeight
-                ? "w-[100%] h-[18rem]"
+                ? "w-full h-72"
                 : post.imgWidth === post.imgHeight
-                ? "w-[100%] h-[22rem]"
-                : "w-[100%] h-[28rem]"
+                ? "w-full h-88"
+                : "w-full h-112"
             } `
           : `${
               post.imgWidth > post.imgHeight
-                ? "w-[38rem] h-[28rem]"
+                ? "w-152 h-112"
                 : post.imgWidth === post.imgHeight
-                ? "h-[28rem] w-[28rem]"
-                : "w-[28rem] h-[38rem]"
+                ? "h-112 w-md"
+                : "w-md h-152"
             } `
       }
       transition-all duration-150 ease-in-out
