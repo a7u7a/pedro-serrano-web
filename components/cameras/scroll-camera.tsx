@@ -4,7 +4,11 @@ import {
   useScroll,
   ScrollControlsState,
 } from "@react-three/drei";
-import { Object3D, MathUtils, Vector3 } from "three";
+import {
+  MathUtils,
+  Vector3,
+  OrthographicCamera as OrthographicCameraImpl,
+} from "three";
 import { useFrame } from "@react-three/fiber";
 import useMediaQuery from "../../lib/media";
 import { linearMap } from "../../lib/utils";
@@ -64,7 +68,7 @@ const ScrollCamera = () => {
     state.camera.updateProjectionMatrix();
   });
 
-  const cameraRef = useRef<Object3D>();
+  const cameraRef = useRef<OrthographicCameraImpl>(null);
   return (
     <OrthographicCamera
       ref={cameraRef}

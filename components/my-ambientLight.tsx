@@ -8,7 +8,8 @@ const MyAmbientLight = () => {
   const { intensity } = useControls("Ambient Light",{
     intensity: {
       
-      value: 0.14,
+      // 0.14 before three r155 dropped the implicit PI factor on light intensities
+      value: 0.44,
       min: 0,
       max: 1,
       step: 0.01,

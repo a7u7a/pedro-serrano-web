@@ -109,12 +109,11 @@ const ImagePost = ({ post }: ImagePostProps) => {
               expanded ? "opacity-100" : "opacity-0"
             } `}
           >
-            <ReactMarkdown
-              className={"textOnImage"}
-              remarkPlugins={[remarkGfm]}
-            >
-              {post.body}
-            </ReactMarkdown>
+            <div className="textOnImage">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {post.body}
+              </ReactMarkdown>
+            </div>
           </div>
         </div>
       </div>

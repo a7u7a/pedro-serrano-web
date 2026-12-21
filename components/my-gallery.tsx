@@ -6,7 +6,6 @@ import FadeIn from "./wrappers/fade-in";
 
 interface BlogProps {
   posts: PesePost[];
-  ref: HTMLDivElement;
   category: string;
 }
 

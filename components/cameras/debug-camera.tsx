@@ -23,7 +23,7 @@ const EditorCamera = () => {
     set({ editorCamPos: [pos.x, pos.y, pos.z], zoom: zoom });
   });
 
-  const cameraRef = useRef<Object3D>();
+  const cameraRef = useRef<Object3D>(null);
   return <OrthographicCamera makeDefault position={[20, 20, -20]} zoom={100} />;
 };
 export default EditorCamera;
