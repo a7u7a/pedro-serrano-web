@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from "react";
 import type { Swiper as SwiperClass } from "swiper/types";
 import { useSwiper } from "swiper/react";
 import getTotalSliderWidth from "../lib/swiper-utils";
-import { ArrowLeft, ArrowRight } from "phosphor-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import useMediaQuery from "./../lib/media";
 
 // external arrows reference: https://github.com/nolimits4web/swiper/issues/3855#issuecomment-1188290035
@@ -86,14 +86,14 @@ const SwiperNavigation = () => {
           onClick={swiperPrev}
           disabled={slideProgress === 0}
         >
-          <ArrowLeft size={32} weight="bold" />
+          <ArrowLeftIcon size={32} weight="bold" />
         </button>
         <button
           className={`${slideProgress === 1 ? "text-gray-300" : "text-white"}`}
           onClick={swiperNext}
           disabled={slideProgress === 1}
         >
-          <ArrowRight size={32} weight="bold" />
+          <ArrowRightIcon size={32} weight="bold" />
         </button>
       </div>
     </div>
