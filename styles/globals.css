@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 
-@plugin '@tailwindcss/typography';
-
 @theme {
   /* --font-public-sans is set by next/font in pages/_app.tsx */
   --font-sans:
@@ -48,7 +46,7 @@
 .textOnImage {
   @apply text-left text-base text-white leading-snug
   pl-4 pr-12 pt-10 pb-4
-  prose-a:underline z-50;
+  [&_a]:underline z-50;
 }
 
 
