@@ -4,8 +4,6 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import useMediaQuery from "./../lib/media";
 import { PesePost } from "../lib/interfaces";
-import { X } from "phosphor-react";
-import exp from "constants";
 
 interface ImagePostProps {
   post: PesePost;

@@ -2,16 +2,8 @@ import { Suspense, useEffect, useState, useLayoutEffect } from "react";
 import { useRouter } from "next/router";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls, Scroll } from "@react-three/drei";
-import {
-  Material,
-  Vector3,
-  Euler,
-  Mesh,
-  MathUtils,
-  DefaultLoadingManager,
-} from "three";
+import { Vector3, Euler, MathUtils, Material, Mesh } from "three";
 import { GLTF as GLTFThree } from "three/examples/jsm/loaders/GLTFLoader";
-import { DDSLoader } from "three-stdlib";
 import { Leva } from "leva";
 import useMeasure from "react-use-measure";
 import MyModel from "./my-model";
@@ -28,9 +20,6 @@ import Gallery from "./my-gallery";
 import MainText from "./my-main-text";
 import MyFooter from "./my-footer";
 import Credits from "./credits";
-import { isMobile } from "react-device-detect";
-
-DefaultLoadingManager.addHandler(/\.dds$/i, new DDSLoader());
 
 declare module "three-stdlib" {
   export interface GLTF extends GLTFThree {

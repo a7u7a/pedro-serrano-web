@@ -1,34 +1,35 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# pedro-serrano-web
 
-## Getting Started
+Portfolio site for Pedro Serrano: a [Next.js](https://nextjs.org/) (Pages Router) site with a scroll-driven [react-three-fiber](https://r3f.docs.pmnd.rs/) scene and two photo galleries.
 
-First, run the development server:
+## Getting started
+
+Use the Node version in `.nvmrc` (`nvm use`), then:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Add `?debug=true` to the URL for orbit controls and the Leva tuning panel.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Adding or reordering photos
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+All gallery content lives in [`content/projects.json`](content/projects.json), with one array per gallery (`built` and `experiments`). **Array order is display order.**
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+1. Put the image in `public/uploads/`.
+2. Add an entry at the position where it should appear:
 
-## Learn More
+   ```json
+   {
+     "id": "kkd-7",
+     "image": "/uploads/kkd-7.jpg",
+     "alt": "Short description of the photo",
+     "body": "**KKD**\\\nYear: 2022\\\nLocation: Berlin, Germany"
+   }
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+   - `id`: any unique string.
+   - `body`: markdown, shown on hover. `**bold**`, `[links](https://…)` and line breaks (a `\` at the end of a line, written `\\\n` in JSON) all work.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The image's width and height are read at build time to pick a landscape, square or portrait card.
