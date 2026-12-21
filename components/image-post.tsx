@@ -59,8 +59,9 @@ const ImagePost = ({ post }: ImagePostProps) => {
         blurDataURL={rgbDataURL(gray, gray, gray)}
         src={post.image}
         alt={post.alt}
-        layout="fill"
-        objectFit="cover"
+        fill
+        sizes="(max-width: 640px) 100vw, 38rem"
+        className="object-cover"
       />
 
       <div>

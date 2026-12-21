@@ -1,4 +1,4 @@
-import { Swiper } from "swiper";
+import type { Swiper } from "swiper/types";
 
 const getTotalSliderWidth = (swiper: Swiper, gap: number) => {
   const widths = swiper.slides.map((slide, i) => {

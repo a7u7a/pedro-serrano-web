@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide, SwiperProps } from "swiper/react";
-import { Navigation } from "swiper";
+import { Navigation } from "swiper/modules";
 import { PesePost } from "../lib/interfaces";
 import ImagePost from "./image-post";
 import useMeasure from "react-use-measure";
