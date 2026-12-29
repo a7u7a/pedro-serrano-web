@@ -17,10 +17,20 @@ const MySpotlight = ({
   debug,
 }: MyModelProps) => {
   const [target] = useState(() => new Object3D());
-  const lightRef = useRef<SpotLightImpl>(null);
-  const targetRef = useRef<Object3D>();
+  const lightRef = useRef<SpotLightImpl>(null!);
+  const targetRef = useRef<Object3D>(null);
   const scroll = useScroll();
-  const { bias, angle, lightPos, targetPos, lightY, targetY, toggle } =
+  const {
+    bias,
+    angle,
+    intensity,
+    decay,
+    lightPos,
+    targetPos,
+    lightY,
+    targetY,
+    toggle,
+  } =
     useControls("SpotLight", {
       toggle: {
         label: "Helper",
@@ -44,6 +54,23 @@ const MySpotlight = ({
         min: 0,
         max: 60,
         step: 0.001,
+      },
+      // three r155+ uses physical light units with d^-decay falloff. These
+      // values reproduce the old r141 look (intensity 3, legacy linear falloff
+      // to `distance`) within ~7% over the light's scroll path.
+      intensity: {
+        label: "Intensity",
+        value: 8.7,
+        min: 0,
+        max: 50,
+        step: 0.1,
+      },
+      decay: {
+        label: "Decay",
+        value: 0.2,
+        min: 0,
+        max: 2,
+        step: 0.05,
       },
       lightPos: { label: "Light Pos", value: { x: 0, y: 0 }, step: 0.1 },
       lightY: {
@@ -98,7 +125,8 @@ const MySpotlight = ({
         angle={MathUtils.degToRad(angle)}
         shadow-focus={1.6} // key to solve shadow-clipping bug
         anglePower={3}
-        intensity={3}
+        intensity={intensity}
+        decay={decay}
         attenuation={0}
         radiusTop={5}
         radiusBottom={20}

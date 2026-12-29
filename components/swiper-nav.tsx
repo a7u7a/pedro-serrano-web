@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import type { Swiper as SwiperClass } from "swiper/types";
 import { useSwiper } from "swiper/react";
 import getTotalSliderWidth from "../lib/swiper-utils";
-import { ArrowLeft, ArrowRight } from "phosphor-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import useMediaQuery from "./../lib/media";
 
 // external arrows reference: https://github.com/nolimits4web/swiper/issues/3855#issuecomment-1188290035
@@ -47,18 +48,31 @@ const SwiperNavigation = () => {
     }
   };
 
-  swiper.on("init", (swiper) => {
-    setTotalSlidesWidth(getTotalSliderWidth(swiper, gap));
-
-    if (swiper.slides[0]) {
-      const firstSlideWidth = swiper.slides[0].clientWidth;
-      setfirstSlideWidth(firstSlideWidth);
-    }
-  });
-
-  swiper.on("slideChange", (swiper) => {
-    setSlideProgress(swiper.progress);
-  });
+  // Slide widths are measured on init and again on every resize: the gallery
+  // can initialise before its DOM is attached/laid out (all widths 0), and
+  // Swiper emits "resize" once the real size is known.
+  // A layout effect runs before Swiper's own (parent) layout effect calls
+  // init, so the "init" event isn't missed.
+  useLayoutEffect(() => {
+    const measure = (swiper: SwiperClass) => {
+      setTotalSlidesWidth(getTotalSliderWidth(swiper, gap));
+      if (swiper.slides[0]) {
+        setfirstSlideWidth(swiper.slides[0].clientWidth);
+      }
+    };
+    const onSlideChange = (swiper: SwiperClass) => {
+      setSlideProgress(swiper.progress);
+    };
+    if (swiper.initialized) measure(swiper);
+    swiper.on("init", measure);
+    swiper.on("resize", measure);
+    swiper.on("slideChange", onSlideChange);
+    return () => {
+      swiper.off("init", measure);
+      swiper.off("resize", measure);
+      swiper.off("slideChange", onSlideChange);
+    };
+  }, [swiper]);
 
   return (
     <div
@@ -72,14 +86,14 @@ const SwiperNavigation = () => {
           onClick={swiperPrev}
           disabled={slideProgress === 0}
         >
-          <ArrowLeft size={32} weight="bold" />
+          <ArrowLeftIcon size={32} weight="bold" />
         </button>
         <button
           className={`${slideProgress === 1 ? "text-gray-300" : "text-white"}`}
           onClick={swiperNext}
           disabled={slideProgress === 1}
         >
-          <ArrowRight size={32} weight="bold" />
+          <ArrowRightIcon size={32} weight="bold" />
         </button>
       </div>
     </div>

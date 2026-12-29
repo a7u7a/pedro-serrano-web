@@ -2,16 +2,7 @@ import { Suspense, useEffect, useState, useLayoutEffect } from "react";
 import { useRouter } from "next/router";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls, Scroll } from "@react-three/drei";
-import {
-  Material,
-  Vector3,
-  Euler,
-  Mesh,
-  MathUtils,
-  DefaultLoadingManager,
-} from "three";
-import { GLTF as GLTFThree } from "three/examples/jsm/loaders/GLTFLoader";
-import { DDSLoader } from "three-stdlib";
+import { Vector3, Euler, MathUtils } from "three";
 import { Leva } from "leva";
 import useMeasure from "react-use-measure";
 import MyModel from "./my-model";
@@ -28,16 +19,6 @@ import Gallery from "./my-gallery";
 import MainText from "./my-main-text";
 import MyFooter from "./my-footer";
 import Credits from "./credits";
-import { isMobile } from "react-device-detect";
-
-DefaultLoadingManager.addHandler(/\.dds$/i, new DDSLoader());
-
-declare module "three-stdlib" {
-  export interface GLTF extends GLTFThree {
-    nodes: Record<string, Mesh>;
-    materials: Record<string, Material>;
-  }
-}
 
 interface MainSceneProps {
   builtProj: PesePost[];
@@ -173,11 +154,16 @@ export default function MainScene({
   );
   return (
     <>
-      <Canvas style={{ background: "#000000" }} shadows>
+      {/* three r188 removed PCFSoftShadowMap (R3F's default for `shadows`)
+          and falls back to PCFShadowMap; ask for it directly. */}
+      <Canvas style={{ background: "#000000" }} shadows="percentage">
         <gridHelper args={[8, 8]} />
         <Suspense fallback={null}>
+          {/* In drei 10, ScrollControls damping is a smooth time in seconds (in
+              drei 9.23 it was a rate, set to 15). 0.08 keeps the old ~0.15s
+              settle time. */}
           {!debug ? (
-            <ScrollControls pages={totalPages} damping={15}>
+            <ScrollControls pages={totalPages} damping={0.08}>
               {scene}
               <Scroll html>
                 <div className="absolute w-screen" ref={mainContainer}>

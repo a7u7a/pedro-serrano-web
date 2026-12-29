@@ -1,8 +1,6 @@
 import { useState, useRef } from "react";
 import { useGLTF, useCursor, useScroll } from "@react-three/drei";
-import { useSnapshot } from "valtio";
 import { Mesh, Group, Scene, Material } from "three";
-import { state } from "../store/store";
 import { useFrame } from "@react-three/fiber";
 import { MyModelProps } from "../lib/interfaces";
 
@@ -16,7 +14,6 @@ const MyModel = ({
 }: MyModelProps) => {
   const ref = useRef<Group>(null);
   const mesh = useRef<Mesh>(null);
-  const snap = useSnapshot(state);
   const { nodes } = useGLTF(fileName!);
   const [hovered, setHovered] = useState(false);
   const scroll = useScroll();

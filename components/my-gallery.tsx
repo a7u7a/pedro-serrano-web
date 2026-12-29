@@ -6,7 +6,6 @@ import FadeIn from "./wrappers/fade-in";
 
 interface BlogProps {
   posts: PesePost[];
-  ref: HTMLDivElement;
   category: string;
 }
 
@@ -29,11 +28,7 @@ const Gallery = forwardRef<HTMLDivElement, BlogProps>(
             <div className="mb-2 md:mb-6">{category}</div>
           </FadeIn>
           <FadeIn threshold={0.2}>
-            <MySwiper
-              posts={posts.filter((post) => {
-                return post.category === category;
-              })}
-            />
+            <MySwiper posts={posts} />
           </FadeIn>
         </div>
       </div>

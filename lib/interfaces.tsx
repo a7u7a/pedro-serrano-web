@@ -12,14 +12,15 @@ export interface MyModelProps {
   debug?:boolean
 }
 
-export interface PesePost {
-  date: string;
-  title: string;
-  body: string;
-  image: string;
-  category: string;
+// One entry of content/projects.json
+export interface ProjectEntry {
   id: string;
+  image: string;
+  alt: string;
+  body: string; // markdown
+}
+
+export interface PesePost extends ProjectEntry {
   imgWidth: number;
   imgHeight: number;
-  alt: string;
 }

@@ -4,8 +4,6 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import useMediaQuery from "./../lib/media";
 import { PesePost } from "../lib/interfaces";
-import { X } from "phosphor-react";
-import exp from "constants";
 
 interface ImagePostProps {
   post: PesePost;
@@ -40,17 +38,17 @@ const ImagePost = ({ post }: ImagePostProps) => {
         isSm
           ? `${
               post.imgWidth > post.imgHeight
-                ? "w-[100%] h-[18rem]"
+                ? "w-full h-72"
                 : post.imgWidth === post.imgHeight
-                ? "w-[100%] h-[22rem]"
-                : "w-[100%] h-[28rem]"
+                ? "w-full h-88"
+                : "w-full h-112"
             } `
           : `${
               post.imgWidth > post.imgHeight
-                ? "w-[38rem] h-[28rem]"
+                ? "w-152 h-112"
                 : post.imgWidth === post.imgHeight
-                ? "h-[28rem] w-[28rem]"
-                : "w-[28rem] h-[38rem]"
+                ? "h-112 w-md"
+                : "w-md h-152"
             } `
       }
       transition-all duration-150 ease-in-out
@@ -61,8 +59,9 @@ const ImagePost = ({ post }: ImagePostProps) => {
         blurDataURL={rgbDataURL(gray, gray, gray)}
         src={post.image}
         alt={post.alt}
-        layout="fill"
-        objectFit="cover"
+        fill
+        sizes="(max-width: 640px) 100vw, 38rem"
+        className="object-cover"
       />
 
       <div>
@@ -110,12 +109,11 @@ const ImagePost = ({ post }: ImagePostProps) => {
               expanded ? "opacity-100" : "opacity-0"
             } `}
           >
-            <ReactMarkdown
-              className={"textOnImage"}
-              remarkPlugins={[remarkGfm]}
-            >
-              {post.body}
-            </ReactMarkdown>
+            <div className="textOnImage">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {post.body}
+              </ReactMarkdown>
+            </div>
           </div>
         </div>
       </div>
